@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo: Cofre Digital</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #219653;
+        }
+        .resultado-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f8f5;
+            border-left: 5px solid #27ae60;
+            border-radius: 4px;
+        }
+        .resultado-title {
+            font-weight: bold;
+            color: #117a65;
+            margin-bottom: 5px;
+        }
+        .resultado-texto {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            color: #2c3e50;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔒 Protótipo: Cofre Digital</h2>
+    
+    <!-- 1. ENTRADA DE DADOS (Campos do Site) -->
+    <div class="form-group">
+        <label for="mensagem">Mensagem / Dado Sensível:</label>
+        <input type="text" id="mensagem" placeholder="Ex: Senha de Emergencia: 4321">
+    </div>
+
+    <div class="form-group">
+        <label for="chave">Chave de Deslocamento (Número):</label>
+        <input type="number" id="chave" value="3" min="1" max="25">
+    </div>
+
+    <div class="form-group">
+        <label for="acao">Ação Desejada:</label>
+        <select id="acao">
+            <option value="criptografar">Criptografar</option>
+            <option value="descriptografar">Descriptografar</option>
+        </select>
+    </div>
+
+    <button onclick="processarCofre()">Processar no Cofre</button>
+
+    <!-- 2. SAÍDA DE DADOS (Resultado na Tela) -->
+    <div class="resultado-box">
+        <div class="resultado-title">📤 Resultado do Cofre:</div>
+        <div id="resultado" class="resultado-texto">Aguardando dados...</div>
+    </div>
+</div>
+
+<script>
+// 3. PROCESSAMENTO (A lógica matemática adaptada para a Web)
+function processarCofre() {
+    let mensagem = document.getElementById("mensagem").value;
+    let chave = parseInt(document.getElementById("chave").value);
+    let acao = document.getElementById("acao").value;
+    let resultado = "";
+
+    if (isNaN(chave)) {
+        alert("Por favor, insira um número válido para a chave.");
+        return;
+    }
+
+    // Se a ação for descriptografar, fazemos o caminho inverso
+    if (acao === "descriptografar") {
+        chave = -chave;
+    }
+
+    for (let i = 0; i < mensagem.length; i++) {
+        let letra = mensagem[i];
+
+        // Verifica se é uma letra do alfabeto
+        if (letra.match(/[a-z]/i)) {
+            let codigo = mensagem.charCodeAt(i);
+            let base = (codigo >= 65 && codigo <= 90) ? 65 : 97;
+            
+            // Aplica a matemática da Cifra de César
+            let novaLetra = String.fromCharCode(((codigo - base + chave) % 26 + 26) % 26 + base);
+            resultado += novaLetra;
+        } else {
+            // Mantém espaços, números e símbolos intactos
+            resultado += letra;
+        }
+    }
+
+    // Exibe o texto final no site
+    document.getElementById("resultado").innerText = resultado;
+}
+</script>
+
+</body>
+</html>
